@@ -159,9 +159,7 @@ async function shareCurrentPage() {
 
 function resetSettings() {
   localStorage.clear();
-  const url = new URL(window.location.href);
-  if (url.pathname === '/events') url.searchParams.delete('view');
-  window.location.replace(url.href);
+  window.location.reload();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
