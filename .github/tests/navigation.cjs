@@ -21,7 +21,7 @@ test('Releases mirrors Wolf’s views, filtering and individual release navigati
   const catalog = render('releases.php', '/releases', {});
   assert.match(catalog, /aria-label="View: Grid[.] Switch to Details"/);
   assert.match(catalog, /value="all" checked/);
-  assert.match(catalog, /class="release-count">4 releases<\/p>/);
+  assert.match(catalog, /class="release-count content-frame">4 releases<\/p>/);
   assert.deepEqual([...catalog.matchAll(/class="release-cover" href="([^"]+)"/g)].map(match => match[1]), [
     '/release?a=the_day_we_spent_in_spain_mc_peko_remix',
     '/release?a=lonesome_town_mc_peko_remix',
@@ -32,7 +32,7 @@ test('Releases mirrors Wolf’s views, filtering and individual release navigati
   assert.match(physical, /aria-label="View: Details[.] Switch to Table"/);
   assert.match(physical, /\/releases\?view=table&amp;type=physical/);
   assert.match(physical, /value="physical" checked/);
-  assert.match(physical, /class="release-count">1 release<\/p>/);
+  assert.match(physical, /class="release-count content-frame">1 release<\/p>/);
   assert.match(physical, /class="release-grid release-list"/);
   assert.match(physical, /FP-004-CD/);
   assert.doesNotMatch(physical, /lonesome_town/);
@@ -46,7 +46,7 @@ test('Releases mirrors Wolf’s views, filtering and individual release navigati
   assert.doesNotMatch(table, /lonesome_town/);
   assert.match(render('releases.php', '/releases?view=unknown', { view: 'unknown' }), /<!-- status:400 -->/);
   const digital = render('releases.php', '/releases?type=digital', { type: 'digital' });
-  assert.match(digital, /class="release-count">3 releases<\/p>/);
+  assert.match(digital, /class="release-count content-frame">3 releases<\/p>/);
   assert.doesNotMatch(digital, /release\?a=sundays/);
   const detail = render('release.php', '/release?a=sundays', { a: 'sundays' });
   assert.match(detail, /<h1>Sundays<\/h1>/);

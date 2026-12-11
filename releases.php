@@ -171,7 +171,7 @@ if ($isReleasePage) {
         </section>
       </article>
     <?php else: ?>
-      <section class="standard colored"><p>Release not found.</p><p><a href="/releases">Show releases</a></p></section>
+      <section class="standard colored content-frame"><p>Release not found.</p><p><a href="/releases">Show releases</a></p></section>
     <?php endif; ?>
   <?php else: ?>
     <form class="release-filter padded colored" action="/releases" method="get" aria-label="Release type">
@@ -181,7 +181,7 @@ if ($isReleasePage) {
       <?php endforeach; ?>
       <noscript><button type="submit">Show releases</button></noscript>
     </form>
-    <p class="release-count"><?php echo $releaseCount . ($releaseCount === 1 ? ' release' : ' releases'); ?></p>
+    <p class="release-count content-frame"><?php echo $releaseCount . ($releaseCount === 1 ? ' release' : ' releases'); ?></p>
     <?php if ($view === 'table'): ?>
       <?php require __DIR__ . '/releases-table.php'; ?>
     <?php else: ?>
@@ -201,7 +201,7 @@ if ($isReleasePage) {
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
-    <?php if ($releaseCount === 0): ?><p>No releases found.</p><?php endif; ?>
+    <?php if ($releaseCount === 0): ?><p class="padded content-frame">No releases found.</p><?php endif; ?>
   <?php endif; ?>
   </main>
 

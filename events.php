@@ -54,7 +54,7 @@ $eventCount = count($visibleEvents);
     <?php endforeach; ?>
     <noscript><button type="submit">Show events</button></noscript>
   </form>
-  <p class="release-count"><?php echo $eventCount . ($eventCount === 1 ? ' event' : ' events'); ?></p>
+  <p class="release-count content-frame"><?php echo $eventCount . ($eventCount === 1 ? ' event' : ' events'); ?></p>
   <?php if ($view === 'table'): ?>
     <?php require __DIR__ . '/events-table.php'; ?>
   <?php else: ?>

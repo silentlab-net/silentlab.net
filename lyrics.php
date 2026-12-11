@@ -49,7 +49,7 @@ foreach ($lyricsData['entries'] as $entry) {
   </div>
 
   <?php foreach ($lyricsData['entries'] as $entry): ?>
-    <article class="lyrics-entry padded colored">
+    <article class="lyrics-entry padded colored content-frame">
       <h2><?php echo htmlspecialchars($entry['title'], ENT_QUOTES, 'UTF-8'); ?></h2>
       <div class="lyrics-text"><?php echo htmlspecialchars(implode("\n", $entry['lines']), ENT_QUOTES, 'UTF-8'); ?></div>
     </article>

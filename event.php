@@ -88,7 +88,7 @@ if ($event === null) {
     </article>
 
     <?php if ($setlist !== null): ?>
-      <section class="padded colored">
+      <section class="padded colored content-frame">
         <h2>Setlist</h2>
         <div class="lyrics-text"><?php echo htmlspecialchars($setlist, ENT_QUOTES, 'UTF-8'); ?></div>
       </section>

@@ -21,14 +21,14 @@
       </svg>
     </div>
   </div>
-  <div class="padded center-on-medium-screen colored" id="wearContainer">
+  <div class="padded center-on-medium-screen colored content-frame" id="wearContainer">
     <a href="https://pekowear.myspreadshop.no">T-shirts available on Peko Wear</a>.
     <a class="merch-image-link" href="https://pekowear.myspreadshop.no" title="Peko Wear">
       <img class="home-logo" src="/img/t-shirt_peko_wear_capture.png" alt="Peko Wear">
     </a>
   </div>
 
-  <section class="label-feature padded colored">
+  <section class="label-feature padded colored content-frame">
     <a href="https://fuzzpop.no" title="Fuzz Pop">
       <img class="label-logo" src="/img/fuzz_pop.svg" alt="Fuzz Pop">
     </a>
