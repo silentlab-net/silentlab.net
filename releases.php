@@ -83,10 +83,11 @@ function releaseUrl(array $entry): string {
   return '/release?a=' . rawurlencode(pathinfo($entry['cover'], PATHINFO_FILENAME));
 }
 
+$views = ['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'];
 $view = $_GET['view'] ?? 'grid';
 $types = ['physical' => 'Physical', 'digital' => 'Digital', 'all' => 'All'];
 $type = $_GET['type'] ?? 'all';
-if (!is_string($view) || !in_array($view, ['grid', 'details'], true)) {
+if (!is_string($view) || !isset($views[$view])) {
   http_response_code(400);
   $view = 'grid';
 }
@@ -95,6 +96,10 @@ if (!is_string($type) || !isset($types[$type])) {
   $type = 'all';
 }
 $filterQuery = $type === 'all' ? '' : '&type=' . $type;
+$viewOrder = array_keys($views);
+$nextView = $isReleasePage ? 'grid' : $viewOrder[(array_search($view, $viewOrder, true) + 1) % count($viewOrder)];
+$viewIcon = $isReleasePage ? 'grid' : $view;
+$viewLabel = $isReleasePage ? 'Back to Grid view' : 'View: ' . $views[$view] . '. Switch to ' . $views[$nextView];
 $visibleEntries = array_values(array_filter($releases, static fn ($entry) => $type === 'all' || $entry['type'] === $type));
 $releaseCount = count($visibleEntries);
 $release = null;
@@ -130,6 +135,7 @@ if ($isReleasePage) {
 <html lang="en">
 <head>
   <?php require __DIR__ . '/head.php'; ?>
+  <?php if (!$isReleasePage && $view === 'table'): ?><script src="/sort_table.js?v=<?php echo filemtime(__DIR__ . '/sort_table.js'); ?>" defer></script><?php endif; ?>
 </head>
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
@@ -137,10 +143,7 @@ if ($isReleasePage) {
   <div class="top-line release-heading">
     <svg class="icons" aria-hidden="true"><use href="/icons.svg#lp"></use></svg>
     <h1><?php echo escapeRelease($isReleasePage ? ($release['title'] ?? 'Release not found') : 'Releases'); ?></h1>
-    <nav class="release-views" aria-label="Release views">
-      <a href="<?php echo escapeRelease('/releases?view=grid' . $filterQuery); ?>" aria-label="Grid view" title="Switch to grid"<?php if (!$isReleasePage && $view === 'grid') echo ' aria-current="page"'; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_grid"></use></svg></a>
-      <a href="<?php echo escapeRelease('/releases?view=details' . $filterQuery); ?>" aria-label="Details view" title="Switch to details"<?php if (!$isReleasePage && $view === 'details') echo ' aria-current="page"'; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_details"></use></svg></a>
-    </nav>
+    <a class="release-view" href="<?php echo escapeRelease('/releases?view=' . $nextView . $filterQuery); ?>" aria-label="<?php echo escapeRelease($viewLabel); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $viewIcon; ?>"></use></svg></a>
   </div>
 
   <main>
@@ -179,6 +182,9 @@ if ($isReleasePage) {
       <noscript><button type="submit">Show releases</button></noscript>
     </form>
     <p class="release-count"><?php echo $releaseCount . ($releaseCount === 1 ? ' release' : ' releases'); ?></p>
+    <?php if ($view === 'table'): ?>
+      <?php require __DIR__ . '/releases-table.php'; ?>
+    <?php else: ?>
     <div class="release-grid<?php if ($view === 'details') echo ' release-list'; ?>">
       <?php foreach ($visibleEntries as $entry): ?>
         <article class="release-card colored">
@@ -194,6 +200,7 @@ if ($isReleasePage) {
         </article>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
     <?php if ($releaseCount === 0): ?><p>No releases found.</p><?php endif; ?>
   <?php endif; ?>
   </main>

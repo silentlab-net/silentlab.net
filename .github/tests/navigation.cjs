@@ -19,7 +19,7 @@ test('Releases mirrors Wolf’s views, filtering and individual release navigati
     return execFileSync('php', ['-r', script, path.join(root, file), request, JSON.stringify(query)], { encoding: 'utf8' });
   };
   const catalog = render('releases.php', '/releases', {});
-  assert.match(catalog, /aria-label="Grid view"[^>]+aria-current="page"/);
+  assert.match(catalog, /aria-label="View: Grid[.] Switch to Details"/);
   assert.match(catalog, /value="all" checked/);
   assert.match(catalog, /class="release-count">4 releases<\/p>/);
   assert.deepEqual([...catalog.matchAll(/class="release-cover" href="([^"]+)"/g)].map(match => match[1]), [
@@ -29,13 +29,22 @@ test('Releases mirrors Wolf’s views, filtering and individual release navigati
   ]);
   assert.doesNotMatch(catalog, /class="release-metadata"/);
   const physical = render('releases.php', '/releases?view=details&type=physical', { view: 'details', type: 'physical' });
-  assert.match(physical, /aria-label="Details view"[^>]+aria-current="page"/);
-  assert.match(physical, /\/releases\?view=grid&amp;type=physical/);
+  assert.match(physical, /aria-label="View: Details[.] Switch to Table"/);
+  assert.match(physical, /\/releases\?view=table&amp;type=physical/);
   assert.match(physical, /value="physical" checked/);
   assert.match(physical, /class="release-count">1 release<\/p>/);
   assert.match(physical, /class="release-grid release-list"/);
   assert.match(physical, /FP-004-CD/);
   assert.doesNotMatch(physical, /lonesome_town/);
+  const table = render('releases.php', '/releases?view=table&type=physical', { view: 'table', type: 'physical' });
+  assert.match(table, /aria-label="View: Table[.] Switch to Grid"/);
+  assert.match(table, /\/releases\?view=grid&amp;type=physical/);
+  assert.match(table, /class="release-table sortable resizable-columns"/);
+  assert.match(table, /<time datetime="2016-12-01">01-12-2016<\/time>/);
+  assert.match(table, /data-sort-value="1032">17:12/);
+  assert.match(table, /sort_table\.js/);
+  assert.doesNotMatch(table, /lonesome_town/);
+  assert.match(render('releases.php', '/releases?view=unknown', { view: 'unknown' }), /<!-- status:400 -->/);
   const digital = render('releases.php', '/releases?type=digital', { type: 'digital' });
   assert.match(digital, /class="release-count">3 releases<\/p>/);
   assert.doesNotMatch(digital, /release\?a=sundays/);

@@ -15,9 +15,9 @@ configured in `data/site_ui.json`. Its state persists and Reset turns it off.
 - CSS for responsive layout
 - JSON records for Releases, Events and lyrics
 
-Releases follows Howlin' of the Wolf: cover Grid (default), Details
-(`?view=details`), Physical/Digital/All filters, and a release count. Switching
-views preserves the filter. Release records in `data/releases.json` include
+Releases cycles through Grid (default), Details and Table with one View control.
+Table uses 16px visuals and supports sortable, resizable columns. Physical,
+Digital and All filters persist when switching views. Release records in `data/releases.json` include
 cover artwork, label details, tracklists and official listening links.
 Individual releases keep their `/release?a=...` URLs and have Previous/Next
 arrows, metadata, a numbered tracklist and Spotify. Individual social previews
