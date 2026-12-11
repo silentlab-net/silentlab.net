@@ -10,25 +10,29 @@ if (!is_string($view) || !isset($views[$view])) {
 require_once __DIR__ . '/live-data.php';
 $events = loadLiveEntries();
 usort($events, fn(array $left, array $right): int => strcmp(liveEntrySortKey($right), liveEntrySortKey($left)));
-$years = array_values(array_unique(array_map(static fn(array $event): string => substr($event['date'], -4), $events)));
-$year = $_GET['year'] ?? 'all';
-if (!is_string($year) || ($year !== 'all' && !in_array($year, $years, true))) {
-  http_response_code(400);
-  exit('Invalid events year.');
+$periods = ['all' => 'All', 'upcoming' => 'Upcoming', 'previous' => 'Previous'];
+$period = $_GET['period'] ?? 'all';
+if (!is_string($period) || !isset($periods[$period])) $period = 'all';
+$today = (new DateTimeImmutable('today', new DateTimeZone('Europe/Oslo')))->format('Ymd');
+$groups = ['upcoming' => [], 'previous' => []];
+foreach ($events as $entry) {
+  $date = substr(liveEntrySortKey($entry), 0, 8);
+  $groups[$date >= $today ? 'upcoming' : 'previous'][] = $entry;
 }
+$groups['upcoming'] = array_reverse($groups['upcoming']);
+$visibleEvents = $period === 'all' ? array_merge($groups['upcoming'], $groups['previous']) : $groups[$period];
 
-function eventsArchiveUrl(string $view, string $year): string
+function eventsArchiveUrl(string $view, string $period): string
 {
   $query = [];
   if ($view !== 'grid') $query['view'] = $view;
-  if ($year !== 'all') $query['year'] = $year;
+  if ($period !== 'all') $query['period'] = $period;
   return '/events' . ($query ? '?' . http_build_query($query) : '');
 }
 
-$canonicalUrl = 'https://silentlab.net' . eventsArchiveUrl($view, $year);
+$canonicalUrl = 'https://silentlab.net' . eventsArchiveUrl($view, $period);
 $viewOrder = array_keys($views);
 $nextView = $viewOrder[(array_search($view, $viewOrder, true) + 1) % count($viewOrder)];
-$visibleEvents = array_values(array_filter($events, static fn(array $event): bool => $year === 'all' || substr($event['date'], -4) === $year));
 $eventCount = count($visibleEvents);
 ?>
 <!DOCTYPE html>
@@ -43,10 +47,10 @@ $eventCount = count($visibleEvents);
   <?php require __DIR__ . '/live_toc.php'; ?>
 
   <main>
-  <form class="release-filter padded colored" action="/events" method="get" aria-label="Event year">
+  <form class="release-filter padded colored" action="/events" method="get" aria-label="Event period">
     <?php if ($view !== 'grid'): ?><input type="hidden" name="view" value="<?php echo $view; ?>"><?php endif; ?>
-    <?php foreach (array_merge(['all'], $years) as $option): ?>
-      <label><input type="radio" name="year" value="<?php echo $option; ?>"<?php if ($year === $option) echo ' checked'; ?>> <?php echo $option === 'all' ? 'All' : $option; ?></label>
+    <?php foreach ($periods as $option => $label): ?>
+      <label><input type="radio" name="period" value="<?php echo $option; ?>"<?php if ($period === $option) echo ' checked'; ?>> <?php echo $label; ?></label>
     <?php endforeach; ?>
     <noscript><button type="submit">Show events</button></noscript>
   </form>
