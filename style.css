@@ -900,11 +900,6 @@ footer .images {
   white-space: pre-wrap;
 }
 
-.live-view-links {
-  display: flex;
-  gap: 16px;
-}
-
 .live-detail-photo {
   max-width: min(100%, 800px);
 }
@@ -972,17 +967,29 @@ footer .images {
   min-width: 0;
 }
 
-.release-table {
+:is(.release-table, .events-table) {
   font-size: 16px;
+}
+
+.release-table {
   min-width: max(100%, 850px);
 }
+
+.events-table,
+.events-table.resizable-columns {
+  min-width: max(100%, 540px);
+}
+
+.events-table th[data-column-key="date"] { width: 112px; }
+.events-table th[data-column-key="city"] { width: 120px; }
+.events-table .release-icon-column img { object-fit: contain; }
 
 .release-table.resizable-columns {
   min-width: max(100%, 850px);
 }
 
-.release-table th,
-.release-table td {
+:is(.release-table, .events-table) th,
+:is(.release-table, .events-table) td {
   padding: 4px 8px;
   text-overflow: ellipsis;
 }
@@ -990,8 +997,8 @@ footer .images {
 .release-table th[data-column-key="title"] { width: 32%; }
 .release-table th[data-column-key="tracks"] { width: 75px; }
 .release-table th[data-column-key="label"] { width: 105px; }
-.release-table th.sortable-header { cursor: pointer; }
-.release-table th button {
+:is(.release-table, .events-table) th.sortable-header { cursor: pointer; }
+:is(.release-table, .events-table) th button {
   appearance: none;
   background: transparent;
   border: 0;
@@ -1000,9 +1007,9 @@ footer .images {
   font: inherit;
   padding: 0;
 }
-.release-table th.column-resize-target { cursor: col-resize; }
+:is(.release-table, .events-table) th.column-resize-target { cursor: col-resize; }
 
-.release-table .release-icon-column {
+:is(.release-table, .events-table) .release-icon-column {
   padding: 4px;
   width: 32px;
 }

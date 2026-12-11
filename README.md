@@ -24,7 +24,10 @@ arrows, metadata, a numbered tracklist and Spotify. Individual social previews
 use the release's PNG cover. Unknown releases return 404.
 
 Public section URLs are `/releases`, `/events`, `/videos` and `/lyrics`.
-Events uses one page with Grid (default) and Details (`?view=details`).
+Events cycles Grid (default), Details and Table through one View control. The
+year filter is kept when switching views. Table uses 16px visuals and sortable,
+resizable columns. Individual events have Previous/Next arrows and a route back
+to Grid.
 Legacy PHP section URLs redirect to clean URLs, preserving queries.
 Individual event links use `/event?a=...`; old `/live.php` links redirect.
 Known event setlists are stored in `data/live.json`; undocumented setlists

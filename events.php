@@ -1,8 +1,8 @@
 <?php
 $pageTitle = 'Silentlab - Events';
-$canonicalUrl = 'https://silentlab.net/events';
 $view = $_GET['view'] ?? 'grid';
-if (!is_string($view) || !in_array($view, ['grid', 'details'], true)) {
+$views = ['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'];
+if (!is_string($view) || !isset($views[$view])) {
   error_log('Invalid events archive view.');
   http_response_code(400);
   exit('Invalid events view.');
@@ -10,19 +10,52 @@ if (!is_string($view) || !in_array($view, ['grid', 'details'], true)) {
 require_once __DIR__ . '/live-data.php';
 $events = loadLiveEntries();
 usort($events, fn(array $left, array $right): int => strcmp(liveEntrySortKey($right), liveEntrySortKey($left)));
+$years = array_values(array_unique(array_map(static fn(array $event): string => substr($event['date'], -4), $events)));
+$year = $_GET['year'] ?? 'all';
+if (!is_string($year) || ($year !== 'all' && !in_array($year, $years, true))) {
+  http_response_code(400);
+  exit('Invalid events year.');
+}
+
+function eventsArchiveUrl(string $view, string $year): string
+{
+  $query = [];
+  if ($view !== 'grid') $query['view'] = $view;
+  if ($year !== 'all') $query['year'] = $year;
+  return '/events' . ($query ? '?' . http_build_query($query) : '');
+}
+
+$canonicalUrl = 'https://silentlab.net' . eventsArchiveUrl($view, $year);
+$viewOrder = array_keys($views);
+$nextView = $viewOrder[(array_search($view, $viewOrder, true) + 1) % count($viewOrder)];
+$visibleEvents = array_values(array_filter($events, static fn(array $event): bool => $year === 'all' || substr($event['date'], -4) === $year));
+$eventCount = count($visibleEvents);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <?php require __DIR__ . '/head.php'; ?>
+  <?php if ($view === 'table'): ?><script src="/sort_table.js?v=<?php echo filemtime(__DIR__ . '/sort_table.js'); ?>" defer></script><?php endif; ?>
 </head>
 
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
   <?php require __DIR__ . '/live_toc.php'; ?>
 
+  <main>
+  <form class="release-filter padded colored" action="/events" method="get" aria-label="Event year">
+    <?php if ($view !== 'grid'): ?><input type="hidden" name="view" value="<?php echo $view; ?>"><?php endif; ?>
+    <?php foreach (array_merge(['all'], $years) as $option): ?>
+      <label><input type="radio" name="year" value="<?php echo $option; ?>"<?php if ($year === $option) echo ' checked'; ?>> <?php echo $option === 'all' ? 'All' : $option; ?></label>
+    <?php endforeach; ?>
+    <noscript><button type="submit">Show events</button></noscript>
+  </form>
+  <p class="release-count"><?php echo $eventCount . ($eventCount === 1 ? ' event' : ' events'); ?></p>
+  <?php if ($view === 'table'): ?>
+    <?php require __DIR__ . '/events-table.php'; ?>
+  <?php else: ?>
   <div class="<?php echo $view === 'grid' ? 'live-grid' : 'live-details'; ?>">
-    <?php foreach ($events as $event): ?>
+    <?php foreach ($visibleEvents as $event): ?>
       <?php
       $posterPath = __DIR__ . '/live_posters_small/' . $event['id'] . '.png';
       $posterUrl = is_file($posterPath) ? '/live_posters_small/' . rawurlencode($event['id']) . '.png' : null;
@@ -47,6 +80,9 @@ usort($events, fn(array $left, array $right): int => strcmp(liveEntrySortKey($ri
       </article>
     <?php endforeach; ?>
   </div>
+
+  <?php endif; ?>
+  </main>
 
   <?php require __DIR__ . '/footer.php'; ?>
 </body>

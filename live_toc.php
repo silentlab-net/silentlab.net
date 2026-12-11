@@ -1,10 +1,5 @@
-<nav class="top-line" aria-label="Events views">
-  <div class="images">
-    <svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>
-  </div>
+<nav class="top-line release-heading" aria-label="Events views">
+  <svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>
   <h1>Events</h1>
-  <div class="live-view-links">
-    <a href="/events?view=details"<?php echo $view === 'details' ? ' aria-current="page"' : ''; ?>>Details</a>
-    <a href="/events"<?php echo $view === 'grid' ? ' aria-current="page"' : ''; ?>>Grid</a>
-  </div>
+  <a class="release-view" href="<?php echo htmlspecialchars(eventsArchiveUrl($nextView, $year), ENT_QUOTES, 'UTF-8'); ?>" aria-label="View: <?php echo $views[$view]; ?>. Switch to <?php echo $views[$nextView]; ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $view; ?>"></use></svg></a>
 </nav>

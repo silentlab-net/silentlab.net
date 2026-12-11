@@ -52,11 +52,16 @@ if ($event === null) {
     $posterPath = __DIR__ . '/live_posters_small/' . $event['id'] . '.png';
     $posterUrl = is_file($posterPath) ? '/live_posters_small/' . rawurlencode($event['id']) . '.png' : null;
     ?>
-    <div class="top-line">
-      <div class="images"><a href="/event?a=<?php echo rawurlencode($events[$previousIndex]['id']); ?>">Previous</a></div>
+    <div class="top-line release-heading">
+      <svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>
       <h1><?php echo htmlspecialchars($event['date'], ENT_QUOTES, 'UTF-8'); ?></h1>
-      <div class="images"><a href="/event?a=<?php echo rawurlencode($events[$nextIndex]['id']); ?>">Next</a></div>
+      <a class="release-view" href="/events" aria-label="Back to Grid view" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_grid"></use></svg></a>
     </div>
+
+    <nav class="release-navigation" aria-label="Event navigation">
+      <a href="/event?a=<?php echo rawurlencode($events[$previousIndex]['id']); ?>" aria-label="Previous event" title="Show previous event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_left"></use></svg></a>
+      <a href="/event?a=<?php echo rawurlencode($events[$nextIndex]['id']); ?>" aria-label="Next event" title="Show next event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_right"></use></svg></a>
+    </nav>
 
     <article class="padded colored">
       <div class="live-detail-photo">
