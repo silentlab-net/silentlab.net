@@ -992,7 +992,7 @@ footer .images {
 :is(.release-table, .events-table) td {
   padding: 4px 8px;
   text-align: left;
-  text-overflow: ellipsis;
+  text-overflow: clip;
 }
 
 .release-table th[data-column-key="title"] { width: 32%; }
