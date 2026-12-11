@@ -36,21 +36,24 @@ test('Added events appear in both views and use a poster placeholder', async () 
   }
 });
 
-test('Events cycles Grid, Details and Table without losing the year filter', async () => {
-  const grid = await get('/events?year=2019');
+test('Events cycles Grid, Details and Table without losing the period filter', async () => {
+  const grid = await get('/events?period=previous');
   assert.match(grid, /class="live-grid"/);
-  assert.match(grid, /href="\/events\?view=details&amp;year=2019" aria-label="View: Grid\. Switch to Details"/);
-  const details = await get('/events?view=details&year=2019');
+  assert.match(grid, /href="\/events\?view=details&amp;period=previous" aria-label="View: Grid\. Switch to Details"/);
+  const details = await get('/events?view=details&period=previous');
   assert.match(details, /class="live-details"/);
-  assert.match(details, /href="\/events\?view=table&amp;year=2019" aria-label="View: Details\. Switch to Table"/);
-  const table = await get('/events?view=table&year=2019');
-  assert.match(table, /href="\/events\?year=2019" aria-label="View: Table\. Switch to Grid"/);
-  assert.match(table, /name="year" value="2019" checked/);
+  assert.match(details, /href="\/events\?view=table&amp;period=previous" aria-label="View: Details\. Switch to Table"/);
+  const table = await get('/events?view=table&period=previous');
+  assert.match(table, /href="\/events\?period=previous" aria-label="View: Table\. Switch to Grid"/);
+  assert.match(table, /name="period" value="previous" checked/);
   assert.match(table, /id="events-table"/);
   assert.match(table, /data-sort-type="date-dmy"/);
   assert.match(table, /27-02-2019/);
-  assert.doesNotMatch(table, /12-01-2018/);
-  assert.equal((table.match(/<time datetime=/g) || []).length, 3);
+  assert.match(table, /12-01-2018/);
+  assert.doesNotMatch(grid, /name="year"/);
+  const upcoming = await get('/events?period=upcoming');
+  assert.doesNotMatch(upcoming, /27-02-2019/);
+  assert.equal((table.match(/<time datetime=/g) || []).length, 8);
   const unfiltered = await get('/events?view=table');
   assert.equal((unfiltered.match(/<time datetime=/g) || []).length, 8);
 });
