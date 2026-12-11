@@ -991,6 +991,7 @@ footer .images {
 :is(.release-table, .events-table) th,
 :is(.release-table, .events-table) td {
   padding: 4px 8px;
+  text-align: left;
   text-overflow: ellipsis;
 }
 
@@ -1011,6 +1012,7 @@ footer .images {
 
 :is(.release-table, .events-table) .release-icon-column {
   padding: 4px;
+  text-align: center;
   width: 32px;
 }
 
