@@ -9,9 +9,13 @@
       "duration": "4:36",
       "catalogue": "FPDI-027-TR",
       "tracks": [
-        "The Day We Spent In Spain (MC Peko Remix)"
+        {
+          "title": "The Day We Spent In Spain (MC Peko Remix)",
+          "duration": "4:36"
+        }
       ],
-      "label": "Fuzz Pop"
+      "label": "Fuzz Pop",
+      "type": "digital"
     },
     {
       "title": "Lonesome Town (MC Peko Remix)",
@@ -22,9 +26,13 @@
       "duration": "2:59",
       "catalogue": "FPDI-010-TR",
       "tracks": [
-        "Lonesome Town (MC Peko Remix)"
+        {
+          "title": "Lonesome Town (MC Peko Remix)",
+          "duration": "2:59"
+        }
       ],
-      "label": "Fuzz Pop"
+      "label": "Fuzz Pop",
+      "type": "digital"
     },
     {
       "title": "Lonesome Town",
@@ -35,9 +43,13 @@
       "duration": "2:53",
       "catalogue": "FPDI-006-TR",
       "tracks": [
-        "Lonesome Town"
+        {
+          "title": "Lonesome Town",
+          "duration": "2:53"
+        }
       ],
-      "label": "Fuzz Pop"
+      "label": "Fuzz Pop",
+      "type": "digital"
     },
     {
       "title": "Sundays",
@@ -48,13 +60,29 @@
       "duration": "17:12",
       "catalogue": "FP-004-CD",
       "tracks": [
-        "Hey, Hey, Goodbye",
-        "The Sea, You And Me",
-        "Sailor's Waltz",
-        "Twice As Old",
-        "The Day We Spent In Spain"
+        {
+          "title": "Hey, Hey, Goodbye",
+          "duration": "3:01"
+        },
+        {
+          "title": "The Sea, You And Me",
+          "duration": "3:17"
+        },
+        {
+          "title": "Sailor's Waltz",
+          "duration": "4:21"
+        },
+        {
+          "title": "Twice As Old",
+          "duration": "2:34"
+        },
+        {
+          "title": "The Day We Spent In Spain",
+          "duration": "3:57"
+        }
       ],
-      "label": "Fuzz Pop"
+      "label": "Fuzz Pop",
+      "type": "physical"
     }
   ]
 }

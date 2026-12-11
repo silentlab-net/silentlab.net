@@ -792,97 +792,59 @@ footer .images {
   padding: 16px;
 }
 
-.discography {
-  margin: 0 auto;
-  max-width: 880px;
-}
-
-.discography-entry {
-  align-items: start;
-  border-bottom: 4px solid var(--grey1);
+.release-views { display: flex; gap: 12px; }
+.release-views a { display: flex; }
+.release-views a[aria-current="page"] .icons { fill: var(--color1); }
+.external-link-icon { display: inline-block; fill: currentColor; height: 16px; vertical-align: baseline; width: 16px; }
+.release-count { background: var(--black); margin: 16px auto; max-width: var(--maxwidth); padding: 8px 10px; }
+.release-grid {
   display: grid;
-  gap: 24px;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  padding: 16px;
-  text-align: left;
-}
-
-.discography-art,
-.discography-art img {
-  display: block;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin: 16px auto;
+  max-width: var(--maxwidth);
   width: 100%;
 }
 
-.discography-art img {
-  height: auto;
-}
+.release-card { min-width: 0; }
+.release-cover { display: block; margin: 16px auto 0; max-width: 100%; width: fit-content; }
+.release-cover img { height: auto; max-width: 220px; width: 100%; }
+.release-copy { background: var(--grey1); margin: 0; min-width: 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
+.release-copy h2 { font-size: 26px; margin: 0; }
+.release-copy p { margin: 8px 0 0; }
+.release-list { grid-template-columns: minmax(0, 1fr); }
+.release-list .release-card { align-items: flex-start; display: flex; gap: 0; text-align: left; }
+.release-list .release-cover { flex: 0 1 200px; margin: 16px 0 16px 16px; min-width: 0; width: 200px; }
+.release-list .release-cover img { max-width: 100%; }
+.release-list .release-copy { flex: 1; margin: 0; }
+.release-page { margin: 16px auto; max-width: var(--maxwidth); padding: 16px; width: 100%; }
+.release-page > p { margin: 8px 0 0; }
+.release-full-cover { height: auto; margin: 16px auto; max-width: 100%; width: 992px; }
+.release-metadata { margin: 16px 0; }
+.release-page > .release-metadata:has(+ p) { margin-bottom: 8px; }
+.release-copy p + .release-metadata { margin-top: 8px; }
+.release-metadata > div { margin: 8px 0; }
+.release-metadata dt,
+.release-metadata dd { display: inline; margin: 0; }
+.release-metadata dt::after { content: ": "; }
+.release-tracklist { margin: 16px auto; max-width: 1024px; padding: 0 16px; text-align: left; }
+.release-tracklist h2 { font-size: 26px; }
+.release-tracklist li { overflow-wrap: anywhere; }
+.release-heading { gap: 8px; }
+.release-heading h1 { min-width: 0; overflow-wrap: anywhere; }
+.release-views { flex-shrink: 0; }
+.release-navigation { display: flex; gap: 16px; justify-content: center; margin: 16px auto; }
+.release-navigation a { display: block; }
 
-.release-copy {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.release-copy h2 {
-  font-size: 26px;
-  line-height: 1.2;
-  margin: 0 0 8px;
-}
-
-.release-copy p {
-  margin: 8px 0 0;
-}
-
-.release-facts,
-.release-label,
-.release-listen,
-.release-tracks {
-  font-size: 18px;
-}
-
-.release-tracks {
-  margin: 12px 0;
-  padding-inline-start: 1.65em;
-  text-align: left;
-}
-
-.release-detail-copy {
-  margin: 16px auto;
-  max-width: 520px;
-  padding-inline: 16px;
-  text-align: left;
-}
-
-@media (max-width: 639px) {
-  .discography-entry {
-    gap: 12px;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0;
-  }
-
-  .discography-entry .release-copy {
-    padding: 0 12px 16px;
-  }
-}
-
-.live-card > a {
-  display: block;
-}
-
-.release-detail {
-  text-align: center;
-}
-
-.release-cover-link {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%;
-  width: fit-content;
-}
-
-.release-cover-link img {
-  display: block;
-  height: auto;
-  max-width: 100%;
+@media (max-width: 799px) {
+  .release-cover { margin: 0 auto; width: 100%; }
+  .release-cover img { max-width: none; width: 100%; }
+  .release-list .release-card { display: block; }
+  .release-list .release-cover { margin: 0; max-width: 100%; width: 100%; }
+  .release-list .release-cover img { max-width: none; width: 100%; }
+  .release-page { padding: 16px 0; }
+  .release-full-cover { margin: 0 auto; max-width: none; width: 100%; }
+  .release-tracklist { padding-inline: 10px; }
 }
 
 .live-card img {
@@ -972,20 +934,16 @@ footer .images {
 
   .section-entry,
   .live-card,
-  .release-detail,
   article.padded:has(> .live-detail-photo) {
     padding: 0;
   }
 
   .entry-text,
   .live-card h2,
-  .live-card p,
-  .release-detail > p {
+  .live-card p {
     padding: 0 10px;
   }
 
-  .release-cover-link,
-  .release-cover-link img,
   .live-detail-photo,
   .live-detail-photo img {
     width: 100%;

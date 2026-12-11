@@ -15,27 +15,22 @@ configured in `data/site_ui.json`. Its state persists and Reset turns it off.
 - CSS for responsive layout
 - JSON records for Releases, Events and lyrics
 
-Releases has its own page, linked from the main menu alongside Events,
-Videos and Lyrics. The discography pairs covers with numbered tracklists, dates, formats, durations, Fuzz Pop catalogue numbers and official listening links from
-`data/releases.json`. The fixed header uses the Silentlab logo as its home link.
-The front page retains the label and Merch sections. Social links remain in
-the footer.
+Releases follows Howlin' of the Wolf: cover Grid (default), Details
+(`?view=details`), Physical/Digital/All filters, and a release count. Switching
+views preserves the filter. Release records in `data/releases.json` include
+cover artwork, label details, tracklists and official listening links.
+Individual releases keep their `/release?a=...` URLs and have Previous/Next
+arrows, metadata, a numbered tracklist and Spotify. Individual social previews
+use the release's PNG cover. Unknown releases return 404.
 
 Public section URLs are `/releases`, `/events`, `/videos` and `/lyrics`.
 Events uses one page with Grid (default) and Details (`?view=details`).
-Legacy PHP section URLs redirect to their clean equivalents, preserving queries.
+Legacy PHP section URLs redirect to clean URLs, preserving queries.
 Individual event links use `/event?a=...`; old `/live.php` links redirect.
-Known setlists are stored with their event records in `data/live.json` and
-displayed on the corresponding event pages. Undocumented song orders are not
-inferred; events without a known setlist omit the section.
-Events without a poster show a calendar placeholder.
-Social previews use the PNG logo rendered from the current SVG artwork.
-Each release cover opens `/release?a=...`, with the same release details, its artwork, Spotify
-link and a link back to Releases. Individual social previews use the
-release's PNG cover. Unknown releases return 404.
-
-On phones, release covers, event posters and videos fill the page width.
-Discography entries stack their cover above the details; the event grid uses one column.
+Known event setlists are stored in `data/live.json`; undocumented setlists
+are omitted. Events without posters show a calendar placeholder. On phones,
+release and event covers fill their available width. The front page retains
+the label and Merch sections; social links are in the footer.
 
 Dark/Light mode uses the shared light palette for the page background,
 header and sidebars, with the existing saved Settings choice. Palette variables
