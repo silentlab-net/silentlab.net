@@ -146,7 +146,7 @@ if ($isReleasePage) {
   <div class="top-line release-heading">
     <svg class="icons" aria-hidden="true"><use href="/icons.svg#lp"></use></svg>
     <h1><?php echo escapeRelease($isReleasePage ? ($release['title'] ?? 'Release not found') : 'Releases'); ?></h1>
-    <a class="release-view" href="<?php echo escapeRelease(releaseOverviewUrl($nextView, $type)); ?>" aria-label="<?php echo escapeRelease($viewLabel); ?>" title="<?php echo escapeRelease($viewLabel); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $viewIcon; ?>"></use></svg></a>
+    <a class="release-view" data-view-control href="<?php echo escapeRelease(releaseOverviewUrl($nextView, $type)); ?>" aria-label="<?php echo escapeRelease($viewLabel); ?>" title="<?php echo escapeRelease($viewLabel); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $viewIcon; ?>"></use></svg></a>
   </div>
 
   <main>

@@ -55,7 +55,7 @@ if ($event === null) {
     <div class="top-line release-heading">
       <svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>
       <h1><?php echo htmlspecialchars($event['date'], ENT_QUOTES, 'UTF-8'); ?></h1>
-      <a class="release-view" href="/events" aria-label="Back to Grid view" title="Back to Grid view"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_grid"></use></svg></a>
+      <a class="release-view" data-view-control href="/events" aria-label="Back to Grid view" title="Back to Grid view"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_grid"></use></svg></a>
     </div>
 
     <nav class="release-navigation" aria-label="Event navigation">
