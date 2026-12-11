@@ -16,7 +16,7 @@ configured in `data/site_ui.json`. Its state persists and Reset turns it off.
 - JSON records for Releases, Events and lyrics
 
 Releases has its own page, linked from the main menu alongside Events,
-Videos and Lyrics. Covers and official listening links are stored in
+Videos and Lyrics. The discography pairs covers with numbered tracklists, dates, formats, durations, Fuzz Pop catalogue numbers and official listening links from
 `data/releases.json`. The fixed header uses the Silentlab logo as its home link.
 The front page retains the label and Merch sections. Social links remain in
 the footer.
@@ -30,12 +30,12 @@ displayed on the corresponding event pages. Undocumented song orders are not
 inferred; events without a known setlist omit the section.
 Events without a poster show a calendar placeholder.
 Social previews use the PNG logo rendered from the current SVG artwork.
-Each release cover opens `/release?a=...`, with its artwork, Spotify
+Each release cover opens `/release?a=...`, with the same release details, its artwork, Spotify
 link and a link back to Releases. Individual social previews use the
 release's PNG cover. Unknown releases return 404.
 
 On phones, release covers, event posters and videos fill the page width.
-Release and event grids use one column. Desktop layouts remain unchanged.
+Discography entries stack their cover above the details; the event grid uses one column.
 
 Dark/Light mode uses the shared light palette for the page background,
 header and sidebars, with the existing saved Settings choice. Palette variables

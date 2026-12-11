@@ -3,22 +3,58 @@
     {
       "title": "The Day We Spent In Spain (MC Peko Remix)",
       "cover": "/photos_disco/the_day_we_spent_in_spain_mc_peko_remix.png",
-      "url": "https://open.spotify.com/album/36rZz7FclkfnC3HoZ8kP7S"
+      "url": "https://open.spotify.com/album/36rZz7FclkfnC3HoZ8kP7S",
+      "date": "2022-10-12",
+      "format": "Digital single",
+      "duration": "4:36",
+      "catalogue": "FPDI-027-TR",
+      "tracks": [
+        "The Day We Spent In Spain (MC Peko Remix)"
+      ],
+      "label": "Fuzz Pop"
     },
     {
       "title": "Lonesome Town (MC Peko Remix)",
       "cover": "/photos_disco/lonesome_town_mc_peko_remix.png",
-      "url": "https://open.spotify.com/album/7oesEs2buuVx0D1RdyIIXU"
+      "url": "https://open.spotify.com/album/7oesEs2buuVx0D1RdyIIXU",
+      "date": "2021-12-20",
+      "format": "Digital single",
+      "duration": "2:59",
+      "catalogue": "FPDI-010-TR",
+      "tracks": [
+        "Lonesome Town (MC Peko Remix)"
+      ],
+      "label": "Fuzz Pop"
     },
     {
       "title": "Lonesome Town",
       "cover": "/photos_disco/lonesome_town.png",
-      "url": "https://open.spotify.com/album/21f7jZek226iuDd1oYPZeU"
+      "url": "https://open.spotify.com/album/21f7jZek226iuDd1oYPZeU",
+      "date": "2021-10-03",
+      "format": "Digital single",
+      "duration": "2:53",
+      "catalogue": "FPDI-006-TR",
+      "tracks": [
+        "Lonesome Town"
+      ],
+      "label": "Fuzz Pop"
     },
     {
       "title": "Sundays",
       "cover": "/photos_disco/sundays.png",
-      "url": "https://open.spotify.com/album/2YcW2MMKnbXzpXDcYB1kzg"
+      "url": "https://open.spotify.com/album/2YcW2MMKnbXzpXDcYB1kzg",
+      "date": "2016-12-01",
+      "format": "CD EP",
+      "duration": "17:12",
+      "catalogue": "FP-004-CD",
+      "tracks": [
+        "Hey, Hey, Goodbye",
+        "The Sea, You And Me",
+        "Sailor's Waltz",
+        "Twice As Old",
+        "The Day We Spent In Spain"
+      ],
+      "label": "Fuzz Pop"
     }
   ]
 }

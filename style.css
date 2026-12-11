@@ -764,7 +764,6 @@ footer .images {
   width: fit-content;
 }
 
-.featured-releases,
 .live-grid {
   display: grid;
   gap: 16px;
@@ -775,11 +774,6 @@ footer .images {
   width: 100%;
 }
 
-.featured-releases {
-  background: var(--grey1);
-  padding: 0;
-}
-
 .live-grid,
 .live-details {
   margin: 16px auto 0;
@@ -788,24 +782,86 @@ footer .images {
   width: 100%;
 }
 
-.featured-releases.collapsed,
 .live-grid.collapsed {
   display: none;
 }
 
-.featured-release,
 .live-card {
   background: var(--grey1);
   min-width: 0;
   padding: 16px;
 }
 
-.featured-release img {
+.discography {
+  margin: 0 auto;
+  max-width: 880px;
+}
+
+.discography-entry {
+  align-items: start;
+  border-bottom: 4px solid var(--grey1);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  padding: 16px;
+  text-align: left;
+}
+
+.discography-art,
+.discography-art img {
   display: block;
-  height: auto;
-  margin: 0 auto 12px;
-  max-width: 100%;
   width: 100%;
+}
+
+.discography-art img {
+  height: auto;
+}
+
+.release-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.release-copy h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.release-copy p {
+  margin: 8px 0 0;
+}
+
+.release-facts,
+.release-label,
+.release-listen,
+.release-tracks {
+  font-size: 18px;
+}
+
+.release-tracks {
+  margin: 12px 0;
+  padding-inline-start: 1.65em;
+  text-align: left;
+}
+
+.release-detail-copy {
+  margin: 16px auto;
+  max-width: 520px;
+  padding-inline: 16px;
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .discography-entry {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .discography-entry .release-copy {
+    padding: 0 12px 16px;
+  }
 }
 
 .live-card > a {
@@ -910,13 +966,11 @@ footer .images {
 }
 
 @media (max-width: 799px) {
-  .featured-releases,
   .live-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .section-entry,
-  .featured-release,
   .live-card,
   .release-detail,
   article.padded:has(> .live-detail-photo) {
@@ -926,7 +980,7 @@ footer .images {
   .entry-text,
   .live-card h2,
   .live-card p,
-  .release-detail p {
+  .release-detail > p {
     padding: 0 10px;
   }
 
@@ -935,10 +989,6 @@ footer .images {
   .live-detail-photo,
   .live-detail-photo img {
     width: 100%;
-  }
-
-  .featured-release img {
-    aspect-ratio: auto 1;
   }
 
   .video-list {

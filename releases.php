@@ -25,20 +25,49 @@ if (!is_array($releasesData) || !isset($releasesData['entries']) || !is_array($r
 }
 
 foreach ($releasesData['entries'] as $entry) {
-  if (!is_array($entry) || !isset($entry['title'], $entry['cover'], $entry['url']) ||
+  if (!is_array($entry) ||
+    !isset($entry['title'], $entry['cover'], $entry['url'], $entry['date'], $entry['format'],
+      $entry['duration'], $entry['catalogue'], $entry['label'], $entry['tracks']) ||
     !is_string($entry['title']) || !is_string($entry['cover']) || !is_string($entry['url']) ||
     !preg_match('~^/photos_disco/[a-z0-9_]+\.png$~', $entry['cover']) ||
-    !filter_var($entry['url'], FILTER_VALIDATE_URL) || parse_url($entry['url'], PHP_URL_SCHEME) !== 'https') {
+    !filter_var($entry['url'], FILTER_VALIDATE_URL) || parse_url($entry['url'], PHP_URL_SCHEME) !== 'https' ||
+    !is_string($entry['date']) || !preg_match('~^\d{4}-\d{2}-\d{2}$~D', $entry['date']) ||
+    !is_string($entry['format']) || !is_string($entry['duration']) ||
+    !is_string($entry['catalogue']) || !is_string($entry['label']) ||
+    !is_array($entry['tracks']) || !$entry['tracks'] ||
+    array_filter($entry['tracks'], static fn ($track) => !is_string($track) || trim($track) === '')) {
     error_log('Silentlab releases data contains an invalid entry.');
     http_response_code(500);
     exit('Unable to load releases.');
   }
 }
 
+// Sort the discography by the original release date, newest first.
+$releases = $releasesData['entries'];
+usort($releases, static fn ($a, $b) => strcmp($b['date'], $a['date']));
+
+function escapeRelease(string $value): string {
+  return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
+function renderReleaseCredits(array $entry): void {
+  [$year, $month, $day] = explode('-', $entry['date']);
+  ?>
+  <p class="release-facts"><time datetime="<?php echo escapeRelease($entry['date']); ?>"><?php echo "$day-$month-$year"; ?></time> · <?php echo escapeRelease($entry['format']); ?> · <?php echo escapeRelease($entry['duration']); ?></p>
+  <ol class="release-tracks" aria-label="Tracklist">
+    <?php foreach ($entry['tracks'] as $track): ?>
+      <li><?php echo escapeRelease($track); ?></li>
+    <?php endforeach; ?>
+  </ol>
+  <p class="release-label">Label: <a href="https://fuzzpop.no"><?php echo escapeRelease($entry['label']); ?></a> · <?php echo escapeRelease($entry['catalogue']); ?></p>
+  <p class="release-listen"><a href="<?php echo escapeRelease($entry['url']); ?>">Listen on Spotify</a></p>
+  <?php
+}
+
 $release = null;
 if ($isReleasePage) {
   $requestedId = $_GET['a'] ?? '';
-  foreach ($releasesData['entries'] as $entry) {
+  foreach ($releases as $entry) {
     if (is_string($requestedId) && pathinfo($entry['cover'], PATHINFO_FILENAME) === $requestedId) {
       $release = $entry;
       break;
@@ -52,6 +81,7 @@ if ($isReleasePage) {
     $pageTitle = 'Silentlab - ' . $release['title'];
     $canonicalUrl = 'https://silentlab.net/release?a=' . rawurlencode($requestedId);
     $ogImage = 'https://silentlab.net' . $release['cover'];
+    $pageDescription = $release['title'] . ' by Silentlab. Tracklist, release details and streaming.';
   }
 }
 ?>
@@ -76,20 +106,25 @@ if ($isReleasePage) {
         <a class="release-cover-link" href="<?php echo htmlspecialchars($release['url'], ENT_QUOTES, 'UTF-8'); ?>" title="Spotify">
           <img src="<?php echo htmlspecialchars($release['cover'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($release['title'], ENT_QUOTES, 'UTF-8'); ?>">
         </a>
-        <p><a href="<?php echo htmlspecialchars($release['url'], ENT_QUOTES, 'UTF-8'); ?>">Listen on Spotify</a></p>
+        <div class="release-copy release-detail-copy"><?php renderReleaseCredits($release); ?></div>
       <?php endif; ?>
       <p><a href="/releases">All releases</a></p>
     </article>
   <?php else: ?>
-  <div class="featured-releases">
-    <?php foreach ($releasesData['entries'] as $entry): ?>
-      <article class="featured-release">
-        <a href="/release?a=<?php echo rawurlencode(pathinfo($entry['cover'], PATHINFO_FILENAME)); ?>">
-          <img src="<?php echo htmlspecialchars($entry['cover'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($entry['title'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
-        </a>
-      </article>
-    <?php endforeach; ?>
-  </div>
+    <main class="discography">
+      <?php foreach ($releases as $entry): ?>
+        <?php $releaseUrl = '/release?a=' . rawurlencode(pathinfo($entry['cover'], PATHINFO_FILENAME)); ?>
+        <article class="discography-entry">
+          <a class="discography-art" href="<?php echo $releaseUrl; ?>">
+            <img src="<?php echo escapeRelease($entry['cover']); ?>" alt="<?php echo escapeRelease($entry['title'] . ' cover'); ?>" width="1018" height="1018" loading="lazy">
+          </a>
+          <div class="release-copy">
+            <h2><a href="<?php echo $releaseUrl; ?>"><?php echo escapeRelease($entry['title']); ?></a></h2>
+            <?php renderReleaseCredits($entry); ?>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </main>
   <?php endif; ?>
 
   <?php require __DIR__ . '/footer.php'; ?>
