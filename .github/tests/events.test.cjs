@@ -27,7 +27,7 @@ test('Added events appear in both views and use a poster placeholder', async () 
     assert.match(page, /class="event-poster-placeholder"/);
     assert.match(page, /<h2>Setlist<\/h2>/);
   }
-  for (const route of ['/events', '/events?view=details']) {
+  for (const route of ['/events', '/events?view=list']) {
     const page = await get(route);
     for (const id of ['05-05-2018_01', '27-02-2019_01']) {
       assert.ok(page.includes(`/event?a=${id}`), `${route}: ${id}`);
@@ -36,13 +36,14 @@ test('Added events appear in both views and use a poster placeholder', async () 
   }
 });
 
-test('Events cycles Grid, Details and Table without losing the period filter', async () => {
+test('Events cycles Grid, List and Table without losing the period filter', async () => {
   const grid = await get('/events?period=previous');
   assert.match(grid, /class="live-grid"/);
-  assert.match(grid, /href="\/events\?view=details&amp;period=previous" aria-label="View: Grid\. Switch to Details"/);
-  const details = await get('/events?view=details&period=previous');
-  assert.match(details, /class="live-details"/);
-  assert.match(details, /href="\/events\?view=table&amp;period=previous" aria-label="View: Details\. Switch to Table"/);
+  assert.match(grid, /href="\/events\?view=list&amp;period=previous" aria-label="View: Grid\. Switch to List"/);
+  const list = await get('/events?view=list&period=previous');
+  assert.match(list, /class="live-list"/);
+  assert.match(list, /#view_list"/);
+  assert.match(list, /href="\/events\?view=table&amp;period=previous" aria-label="View: List\. Switch to Table"/);
   const table = await get('/events?view=table&period=previous');
   assert.match(table, /href="\/events\?period=previous" aria-label="View: Table\. Switch to Grid"/);
   assert.match(table, /name="period" value="previous" checked/);
@@ -63,4 +64,10 @@ test('Event pages retain Previous and Next and link back to Grid', async () => {
   assert.match(page, /href="\/events" aria-label="Back to Grid view"/);
   assert.match(page, /href="\/event\?a=27-07-2018_01" aria-label="Previous event"/);
   assert.match(page, /href="\/event\?a=01-06-2019_01" aria-label="Next event"/);
+});
+
+test('Removed Details URL does not fall back to another view', async () => {
+  const response = await fetch(origin + '/events?view=details');
+  assert.equal(response.status, 400);
+  assert.equal(await response.text(), 'Invalid events view.');
 });

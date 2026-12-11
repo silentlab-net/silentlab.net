@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Silentlab - Events';
 $view = $_GET['view'] ?? 'grid';
-$views = ['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'];
+$views = ['grid' => 'Grid', 'list' => 'List', 'table' => 'Table'];
 if (!is_string($view) || !isset($views[$view])) {
   error_log('Invalid events archive view.');
   http_response_code(400);
@@ -58,7 +58,7 @@ $eventCount = count($visibleEvents);
   <?php if ($view === 'table'): ?>
     <?php require __DIR__ . '/events-table.php'; ?>
   <?php else: ?>
-  <div class="<?php echo $view === 'grid' ? 'live-grid' : 'live-details'; ?>">
+  <div class="<?php echo $view === 'grid' ? 'live-grid' : 'live-list'; ?>">
     <?php foreach ($visibleEvents as $event): ?>
       <?php
       $posterPath = __DIR__ . '/live_posters_small/' . $event['id'] . '.png';
@@ -68,7 +68,7 @@ $eventCount = count($visibleEvents);
       <article class="<?php echo $view === 'grid' ? 'live-card' : 'section-entry padded colored'; ?>">
         <a href="/event?a=<?php echo rawurlencode($event['id']); ?>">
           <?php if ($posterUrl !== null): ?>
-            <img class="<?php echo $view === 'details' ? 'entry-cover entry-event-photo' : ''; ?>" src="<?php echo htmlspecialchars($posterUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eventName . ' live poster', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
+            <img class="<?php echo $view === 'list' ? 'entry-cover entry-event-photo' : ''; ?>" src="<?php echo htmlspecialchars($posterUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eventName . ' live poster', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
           <?php else: ?>
             <span class="event-poster-placeholder" role="img" aria-label="Poster not available"><svg aria-hidden="true"><use href="/icons.svg#calendar"></use></svg></span>
           <?php endif; ?>

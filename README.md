@@ -15,7 +15,7 @@ configured in `data/site_ui.json`. Its state persists and Reset turns it off.
 - CSS for responsive layout
 - JSON records for Releases, Events and lyrics
 
-Releases cycles through Grid (default), Details and Table with one View control.
+Releases cycles through Grid (default), List and Table with one View control. List and Table use `?view=list` and `?view=table`.
 Table uses 16px visuals and supports sortable, resizable columns. Physical,
 Digital and All filters persist when switching views. Release records in `data/releases.json` include
 cover artwork, label details, tracklists and official listening links.
@@ -24,8 +24,8 @@ arrows, metadata, a numbered tracklist and Spotify. Individual social previews
 use the release's PNG cover. Unknown releases return 404.
 
 Public section URLs are `/releases`, `/events`, `/videos` and `/lyrics`.
-Events cycles Grid (default), Details and Table through one View control. The
-year filter is kept when switching views. Table uses 16px visuals and sortable,
+Events cycles Grid (default), List and Table through one View control. The
+period filter is kept when switching views. Table uses 16px visuals and sortable,
 resizable columns. Individual events have Previous/Next arrows and a route back
 to Grid.
 Legacy PHP section URLs redirect to clean URLs, preserving queries.

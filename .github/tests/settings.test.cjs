@@ -9,10 +9,10 @@ const resetSource = source.match(/function resetSettings\(\) \{[\s\S]*?\n\}/)[0]
 
 test('Reset restores Events to Grid without changing selected events or unrelated queries', () => {
   for (const [current, expected] of [
-    ['/events?view=details', '/events'],
-    ['/events?view=details&source=test#top', '/events?source=test#top'],
-    ['/event?a=23-08-2019_01&view=details', '/event?a=23-08-2019_01&view=details'],
-    ['/releases?source=test', '/releases?source=test']
+    ['/events?view=list', '/events'],
+    ['/events?view=list&source=test#top', '/events?source=test#top'],
+    ['/event?a=23-08-2019_01&view=list', '/event?a=23-08-2019_01'],
+    ['/releases?view=list&type=digital&source=test', '/releases?source=test']
   ]) {
     let cleared = false;
     let destination;
@@ -21,6 +21,7 @@ test('Reset restores Events to Grid without changing selected events or unrelate
       localStorage: { clear() { cleared = true; } },
       window: { location: {
         href: `http://localhost:8007${current}`,
+        pathname: new URL(current, 'http://localhost:8007').pathname,
         replace(url) { destination = url; }
       } }
     });

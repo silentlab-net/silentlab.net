@@ -775,7 +775,7 @@ footer .images {
 }
 
 .live-grid,
-.live-details {
+.live-list {
   margin: 16px auto 0;
   max-width: var(--maxwidth);
   padding: 0;

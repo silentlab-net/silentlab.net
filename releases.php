@@ -83,19 +83,25 @@ function releaseUrl(array $entry): string {
   return '/release?a=' . rawurlencode(pathinfo($entry['cover'], PATHINFO_FILENAME));
 }
 
-$views = ['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'];
+$views = ['grid' => 'Grid', 'list' => 'List', 'table' => 'Table'];
 $view = $_GET['view'] ?? 'grid';
 $types = ['physical' => 'Physical', 'digital' => 'Digital', 'all' => 'All'];
 $type = $_GET['type'] ?? 'all';
 if (!is_string($view) || !isset($views[$view])) {
   http_response_code(400);
-  $view = 'grid';
+  exit('Invalid releases view.');
 }
 if (!is_string($type) || !isset($types[$type])) {
   http_response_code(400);
   $type = 'all';
 }
-$filterQuery = $type === 'all' ? '' : '&type=' . $type;
+function releaseOverviewUrl(string $view, string $type): string
+{
+  $query = [];
+  if ($view !== 'grid') $query['view'] = $view;
+  if ($type !== 'all') $query['type'] = $type;
+  return '/releases' . ($query ? '?' . http_build_query($query) : '');
+}
 $viewOrder = array_keys($views);
 $nextView = $isReleasePage ? 'grid' : $viewOrder[(array_search($view, $viewOrder, true) + 1) % count($viewOrder)];
 $viewIcon = $isReleasePage ? 'grid' : $view;
@@ -125,10 +131,7 @@ if ($isReleasePage) {
     $pageDescription = $release['title'] . ' by Silentlab. Tracklist, release details and streaming.';
   }
 } else {
-  $parameters = [];
-  if ($view !== 'grid') $parameters['view'] = $view;
-  if ($type !== 'all') $parameters['type'] = $type;
-  if ($parameters) $canonicalUrl .= '?' . http_build_query($parameters);
+  $canonicalUrl = 'https://silentlab.net' . releaseOverviewUrl($view, $type);
 }
 ?>
 <!DOCTYPE html>
@@ -143,7 +146,7 @@ if ($isReleasePage) {
   <div class="top-line release-heading">
     <svg class="icons" aria-hidden="true"><use href="/icons.svg#lp"></use></svg>
     <h1><?php echo escapeRelease($isReleasePage ? ($release['title'] ?? 'Release not found') : 'Releases'); ?></h1>
-    <a class="release-view" href="<?php echo escapeRelease('/releases?view=' . $nextView . $filterQuery); ?>" aria-label="<?php echo escapeRelease($viewLabel); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $viewIcon; ?>"></use></svg></a>
+    <a class="release-view" href="<?php echo escapeRelease(releaseOverviewUrl($nextView, $type)); ?>" aria-label="<?php echo escapeRelease($viewLabel); ?>" title="<?php echo escapeRelease($viewLabel); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $viewIcon; ?>"></use></svg></a>
   </div>
 
   <main>
@@ -175,7 +178,7 @@ if ($isReleasePage) {
     <?php endif; ?>
   <?php else: ?>
     <form class="release-filter padded colored" action="/releases" method="get" aria-label="Release type">
-      <input type="hidden" name="view" value="<?php echo escapeRelease($view); ?>">
+      <?php if ($view !== 'grid'): ?><input type="hidden" name="view" value="<?php echo $view; ?>"><?php endif; ?>
       <?php foreach ($types as $value => $label): ?>
         <label><input type="radio" name="type" value="<?php echo $value; ?>"<?php if ($type === $value) echo ' checked'; ?>> <?php echo $label; ?></label>
       <?php endforeach; ?>
@@ -185,7 +188,7 @@ if ($isReleasePage) {
     <?php if ($view === 'table'): ?>
       <?php require __DIR__ . '/releases-table.php'; ?>
     <?php else: ?>
-    <div class="release-grid<?php if ($view === 'details') echo ' release-list'; ?>">
+    <div class="release-grid<?php if ($view === 'list') echo ' release-list'; ?>">
       <?php foreach ($visibleEntries as $entry): ?>
         <article class="release-card colored">
           <a class="release-cover" href="<?php echo releaseUrl($entry); ?>">
@@ -195,7 +198,7 @@ if ($isReleasePage) {
             <h2><a href="<?php echo releaseUrl($entry); ?>"><?php echo escapeRelease($entry['title']); ?></a></h2>
             <p>Silentlab</p>
             <?php renderReleaseSpotify($entry); ?>
-            <?php if ($view === 'details') renderReleaseMetadata($entry); ?>
+            <?php if ($view === 'list') renderReleaseMetadata($entry); ?>
           </div>
         </article>
       <?php endforeach; ?>
