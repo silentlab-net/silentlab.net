@@ -12,6 +12,10 @@
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
 
+  <section class="standard site-intro-frame">
+    <p class="site-intro">Silentlab is an indie pop duo. We released our debut EP, “Sundays”, on Fuzz Pop in 2016 and have played several concerts. <a href="/releases">Explore our releases</a>.</p>
+  </section>
+
   <div class="top-line">
     <div class="images"><svg class="icons" aria-hidden="true"><use href="/icons.svg?v=<?php echo filemtime(__DIR__ . '/icons.svg'); ?>#t_shirt"></use></svg></div>
     <h1>Merch</h1>
