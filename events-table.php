@@ -12,7 +12,7 @@ $escapeEvent = static fn(string $value): string => htmlspecialchars($value, ENT_
   <table class="events-table resizable-columns sortable" id="events-table">
     <thead><tr>
       <?php foreach ($eventColumns as $key => [$label, $sortType]): ?>
-        <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($key === 'poster'): ?> data-table-photo-column<?php endif; ?><?php if ($sortType === ''): ?> class="sorttable_nosort release-icon-column" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
+        <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sortType === ''): ?> class="sorttable_nosort release-icon-column" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
       <?php endforeach; ?>
     </tr></thead>
     <tbody>
@@ -24,7 +24,7 @@ $escapeEvent = static fn(string $value): string => htmlspecialchars($value, ENT_
         $name = trim($event['event']) !== '' ? $event['event'] : $event['artist'];
         ?>
         <tr>
-          <td class="release-icon-column" data-table-photo><a href="<?php echo $url; ?>" aria-label="<?php echo $escapeEvent($name . ', ' . $event['date']); ?>">
+          <td class="release-icon-column"><a href="<?php echo $url; ?>" aria-label="<?php echo $escapeEvent($name . ', ' . $event['date']); ?>">
             <?php if ($poster !== null): ?>
               <img src="<?php echo $escapeEvent($poster); ?>" width="16" height="16" alt="" loading="lazy">
             <?php else: ?>
