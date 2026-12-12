@@ -16,7 +16,7 @@ $releaseColumns = [
     <thead>
       <tr>
         <?php foreach ($releaseColumns as $key => [$label, $sortType]): ?>
-          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sortType === ''): ?> class="sorttable_nosort release-icon-column" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
+          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($key === 'cover'): ?> data-table-photo-column<?php endif; ?><?php if ($sortType === ''): ?> class="sorttable_nosort release-icon-column" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
         <?php endforeach; ?>
       </tr>
     </thead>
@@ -28,7 +28,7 @@ $releaseColumns = [
         $trackCount = count($entry['tracks']);
         ?>
         <tr>
-          <td class="release-icon-column"><a href="<?php echo releaseUrl($entry); ?>"><img src="<?php echo escapeRelease($entry['cover']); ?>" alt="<?php echo escapeRelease($entry['title'] . ' cover'); ?>" width="16" height="16" loading="lazy"></a></td>
+          <td class="release-icon-column" data-table-photo><a href="<?php echo releaseUrl($entry); ?>"><img src="<?php echo escapeRelease($entry['cover']); ?>" alt="<?php echo escapeRelease($entry['title'] . ' cover'); ?>" width="16" height="16" loading="lazy"></a></td>
           <td><a href="<?php echo releaseUrl($entry); ?>" title="<?php echo escapeRelease($entry['title']); ?>"><?php echo escapeRelease($entry['title']); ?></a></td>
           <td><?php echo escapeRelease($entry['catalogue']); ?></td>
           <td><?php echo escapeRelease($entry['format']); ?></td>
