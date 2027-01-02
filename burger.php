@@ -16,6 +16,7 @@
         ['/videos', 'Videos', 'youtube'],
         ['/lyrics', 'Lyrics', 'pen'],
         ['/updates', 'Updates', 'github'],
+        ['/stats', 'Stats', 'cake_diagram'],
       ] as [$tocUrl, $tocLabel, $tocIcon]): ?>
       <li><a href="<?php echo $tocUrl; ?>"<?php if ($tocCurrentPath === $tocUrl): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $tocIcon; ?>"></use></svg><?php echo $tocLabel; ?></a></li>
       <?php endforeach; ?>
